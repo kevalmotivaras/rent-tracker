@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SplitNest | Rent + WiFi Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-grid"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Household Ledger</p>
+        <h1>Track Rent and WiFi Splits Every Month</h1>
+        <p class="subhead">
+          Keep one fixed member list, set monthly bill amounts, and mark who
+          paid with dates.
+        </p>
+      </header>
+
+      <section class="layout">
+        <aside class="panel members-panel">
+          <h2>Members</h2>
+          <p class="hint">
+            These names are reused for all months and both bill types.
+          </p>
+
+          <form id="member-form" class="inline-form">
+            <label class="sr-only" for="member-name">Member name</label>
+            <input
+              id="member-name"
+              type="text"
+              placeholder="Add a member name"
+              maxlength="40"
+              required
+            />
+            <button type="submit">Add</button>
+          </form>
+
+          <ul id="member-list" class="member-list"></ul>
+        </aside>
+
+        <section class="panel bills-panel">
+          <div class="panel-header">
+            <h2>Monthly Bills</h2>
+            <div class="month-controls">
+              <label class="month-select-wrap" for="selected-month">
+                <span>Month</span>
+                <select id="selected-month"></select>
+              </label>
+              <label class="month-select-wrap" for="jump-month">
+                <span>Open / Create Month</span>
+                <input id="jump-month" type="month" />
+              </label>
+              <button id="open-month-btn" type="button">Open Month</button>
+            </div>
+          </div>
+
+          <form id="month-form" class="month-form">
+            <label>
+              <span>WiFi Amount</span>
+              <input
+                id="wifi-amount"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+              />
+            </label>
+            <button type="submit">Save Month</button>
+          </form>
+
+          <div class="month-actions">
+            <button id="next-month-btn" type="button">
+              Create Next Month from Previous
+            </button>
+          </div>
+
+          <section class="cloud-sync" aria-label="Supabase Sync">
+            <h3>Supabase Sync</h3>
+            <p class="hint">
+              Project URL is configured. Add your Supabase anon key to enable
+              cloud save/load.
+            </p>
+            <form id="supabase-form" class="inline-form">
+              <label class="sr-only" for="supabase-anon-key"
+                >Supabase anon key</label
+              >
+              <input
+                id="supabase-anon-key"
+                type="password"
+                placeholder="Paste Supabase anon key"
+                autocomplete="off"
+              />
+              <button type="submit">Connect</button>
+            </form>
+            <div class="cloud-actions">
+              <button id="cloud-save-btn" type="button">Save to Cloud</button>
+              <button id="cloud-load-btn" type="button">Load from Cloud</button>
+            </div>
+            <p id="cloud-status" class="cloud-status" aria-live="polite"></p>
+          </section>
+
+          <div id="summary-cards" class="summary-cards"></div>
+
+          <div class="tables-wrap">
+            <article class="table-card">
+              <h3>Rent Payments</h3>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Rent Due ($)</th>
+                      <th>Paid</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rent-body"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="table-card">
+              <h3>WiFi Payments</h3>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Paid</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wifi-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel history-panel">
+        <h2>Month Snapshot</h2>
+        <p class="hint">Quick status for each month.</p>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+
+    <template id="empty-row-template">
+      <tr>
+        <td colspan="3" class="empty-row">
+          Add members to start tracking payments.
+        </td>
+      </tr>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
